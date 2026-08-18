@@ -1,0 +1,24 @@
+<?php
+
+it(
+    'convert command with file',
+    function () {
+        $this->artisan(implode(' ', ['convert', '--file tests/test.json']))->assertSuccessful()->expectsOutput(
+            'key-1 = "value-1"
+key-2 = "value-2"
+key-3[] = "value-3"
+key-3[] = "value-4"
+[section-1]
+key-1-1 = "value-1-1"
+key-1-2 = "value-1-2"
+key-1-3[] = "value-1-3"
+key-1-3[] = "value-1-4"
+[section-2]
+key-2-1 = "value-2-1"
+key-2-2 = "value-2-2"
+subsection-2-1[key-2-1-1] = "value-2-1-1"
+subsection-2-1[key-2-1-2] = "value-2-1-2"
+subsection-2-2[key-2-2-1] = "value-2-2-1"'
+        );
+    }
+);

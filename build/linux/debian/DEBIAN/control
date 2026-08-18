@@ -1,0 +1,5 @@
+Package: j2i
+Description: JSON to INI converter
+Version: 1.0.0
+Maintainer: Andreas Knollmann
+Architecture: all
